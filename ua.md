@@ -1,3 +1,4 @@
+```js
 const browsers = {
   versions: (() => {
     const u = navigator.userAgent
@@ -53,3 +54,4 @@ export default {
   isWeiBoBrowser,
   isQQBrowser
 }
+```
