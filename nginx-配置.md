@@ -29,25 +29,25 @@ http {
 	
 	### www server configuration
 	upstream www-myutopa {
-		server 172.18.107.74:80;
+		server 102.108.107.74:80;
 	}
 
      server {
         listen       80;
-        server_name  crm.myutopa.com;
+        server_name  crm.my.com;
         rewrite ^/(.*) https://$server_name$request_uri? permanent;
         #location / {
-        #  proxy_pass http://172.18.107.74:80/;
+        #  proxy_pass http://102.108.107.74:80/;
        #}
 }
 
         upstream webparking {
-                server 172.18.40.231:8080;
+                server 102.108.40.231:8080;
         }
 
      server {
         listen       80;
-        server_name  parking.myutopa.com;
+        server_name  parking.my.com;
         rewrite ^/(.*) https://$server_name$request_uri? permanent;
         #location / {
         #    proxy_pass http://webparking/;
@@ -56,19 +56,19 @@ http {
 
 	server {
 		listen 80;
-		server_name www.myutopa.com myutopa.com www.utopa.com.cn utopa.com.cn mgr.myutopa.com mp.myutopa.com;
-		if ( $host = 'mgr.myutopa.com' ) {
-			rewrite ^/(.*) https://mgr.myutopa.com$request_uri? permanent;
+		server_name www.my.com myuto.com www.uto.com.cn uto.com.cn mgr.myuto.com mp.myuto.com;
+		if ( $host = 'mgr.myuto.com' ) {
+			rewrite ^/(.*) https://mgr.myuto.com$request_uri? permanent;
 		}
 		if ( $host = 'mp.myutopa.com' ) {
-			rewrite ^/(.*) https://mp.myutopa.com$request_uri? permanent;
+			rewrite ^/(.*) https://mp.myuto.com$request_uri? permanent;
 		}
 		rewrite ^/(.*) https://$server_name$request_uri? permanent;
 	}
 	
 	server {
 		listen 443 ssl;
-		server_name www.myutopa.com myutopa.com www.utopa.com.cn utopa.com.cn mgr.myutopa.com mp.myutopa.com crm.myutopa.com;
+		server_name www.myuto.com myuto.com www.uto.com.cn uto.com.cn mgr.myuto.com mp.myuto.com crm.myuto.com;
 		charset utf-8;
 		
 		ssl_certificate /opt/nginx/cert/214358407240688.pem;
@@ -79,7 +79,7 @@ http {
 		ssl_prefer_server_ciphers on;
 		
 		location / {
-				proxy_pass http://www-myutopa/;
+				proxy_pass http://www-myuto/;
 				client_max_body_size	10m;
 				proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 				proxy_redirect	 off;
@@ -100,43 +100,43 @@ http {
 	
         server {
                 listen 443 ssl;
-                server_name parking.myutopa.com;
+                server_name parking.myuto.com;
                 charset utf-8;
 
-                ssl_certificate /opt/nginx/cert/214358407240688.pem;
-                ssl_certificate_key /opt/nginx/cert/214358407240688.key;
+                ssl_certificate /opt/nginx/cert/214358407.pem;
+                ssl_certificate_key /opt/nginx/cert/214358407.key;
                 ssl_session_timeout 5m;
                 ssl_protocols SSLv2 SSLv3 TLSv1;
                 ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP;
                 ssl_prefer_server_ciphers on;
 
                 location / {
-                  proxy_pass  http://172.18.40.231:8080;
+                  proxy_pass  http://102.108.40.231:8080;
 		}
 }
 
 	### api server configuration
 	upstream api-myutopa {
-		server 172.18.107.72:8080;	#API_1
-		server 172.18.107.55:8080;	#API_2
+		server 102.108.107.72:8080;	#API_1
+		server 102.108.107.55:8080;	#API_2
 		#check interval=3000 rise=2 fall=5 timeout=1000;
 	}
 	server {
 		listen 80;
 		
 		listen 443 ssl;
-		server_name api.myutopa.com;
+		server_name api.myuto.com;
 		
 		#ssl https config
-		ssl_certificate /opt/nginx/cert/214358407240688.pem;
-		ssl_certificate_key /opt/nginx/cert/214358407240688.key;
+		ssl_certificate /opt/nginx/cert/214358407.pem;
+		ssl_certificate_key /opt/nginx/cert/214358407.key;
 		ssl_session_timeout 5m;
 		ssl_protocols SSLv2 SSLv3 TLSv1;
 		ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP;
 		ssl_prefer_server_ciphers on;
 		
 		location / {
-			proxy_pass http://api-myutopa/ting-api-gateway/;
+			proxy_pass http://api-myuto/t-api-gateway/;
 			
 			client_max_body_size  10m;
 			proxy_set_header	  X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -157,23 +157,23 @@ http {
 	}
 
 upstream parkingapi {
-                server 172.18.40.229:8080;
-                server 172.18.40.228:8080;
+                server 102.108.40.229:8080;
+                server 102.108.40.228:8080;
         }
 
      server {
         listen       80;
-        server_name  parkingapi.myutopa.com;
+        server_name  parkingapi.myuto.com;
         rewrite ^/(.*) https://$server_name$request_uri? permanent;
        } 
 	
         server {
                 listen 443 ssl;
-                server_name parkingapi.myutopa.com;
+                server_name parkingapi.myuto.com;
                 charset utf-8;
 
-                ssl_certificate /opt/nginx/cert/214358407240688.pem;
-                ssl_certificate_key /opt/nginx/cert/214358407240688.key;
+                ssl_certificate /opt/nginx/cert/214358407.pem;
+                ssl_certificate_key /opt/nginx/cert/214358407.key;
                 ssl_session_timeout 5m;
                 ssl_protocols SSLv2 SSLv3 TLSv1;
                 ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP;
