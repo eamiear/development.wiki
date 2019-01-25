@@ -28,13 +28,13 @@ http {
 	
 	
 	### www server configuration
-	upstream www-myutopa {
+	upstream www-myuto {
 		server 102.108.107.74:80;
 	}
 
      server {
         listen       80;
-        server_name  crm.my.com;
+        server_name  crm.myuto.com;
         rewrite ^/(.*) https://$server_name$request_uri? permanent;
         #location / {
         #  proxy_pass http://102.108.107.74:80/;
