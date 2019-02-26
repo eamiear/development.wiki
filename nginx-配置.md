@@ -1,4 +1,4 @@
-```
+```nginx
 user  www www;
 worker_processes  4;
 
